@@ -1,0 +1,63 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <section class="card card-soft p-4">
+        <h1 class="h3 mb-3">Agende seu atendimento</h1>
+        <% if (companyProfile) { %>
+          <div class="alert alert-info">
+            Você está agendando com a empresa <strong><%= companyProfile.name %></strong>.
+          </div>
+        <% } %>
+        <%- include('partials/alerts', { flash }) %>
+
+        <form method="post" action="<%= bookingAction || '/agendamento' %>" class="row g-3" data-loading data-require-contact id="bookingForm">
+          <div class="col-md-6">
+            <label class="form-label">Nome</label>
+            <input type="text" name="client_name" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Telefone</label>
+            <input type="text" name="client_phone" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">E-mail</label>
+            <input type="email" name="client_email" class="form-control" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Observações</label>
+            <textarea class="form-control" name="notes" rows="3" placeholder="Ex: preferências, restrições, recados..."></textarea>
+          </div>
+
+          <input type="hidden" id="scheduled_at" name="scheduled_at" />
+
+          <hr class="my-4" />
+
+          <section>
+            <h2 class="h5 mb-2">Calendário visual de horários</h2>
+            <p class="text-muted small mb-3">Selecione um horário abaixo para concluir seu agendamento.</p>
+            <div class="row g-2 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label">Data para consulta</label>
+                <input type="date" id="availabilityDate" class="form-control" />
+              </div>
+              <div class="col-md-3 d-grid">
+                <button type="button" id="loadAvailability" class="btn btn-outline-dark">Ver disponibilidade</button>
+              </div>
+            </div>
+            <div id="availabilityGrid" class="availability-grid mt-3"></div>
+            <p id="selectedSlotText" class="small mt-3 mb-0 text-muted">Nenhum horário selecionado.</p>
+          </section>
+
+          <div class="col-12 mt-3">
+            <button class="btn btn-accent" type="submit" data-loading-text="Enviando...">Enviar Agendamento</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

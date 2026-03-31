@@ -1,0 +1,33 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <section class="card card-soft p-4 p-md-5">
+    <h1 class="h2 mb-3">Sobre <%= companyProfile ? companyProfile.name : 'o profissional' %></h1>
+
+    <% if (companyProfile && companyProfile.public_headline) { %>
+      <p class="lead"><%= companyProfile.public_headline %></p>
+    <% } %>
+
+    <% if (companyProfile && companyProfile.public_description) { %>
+      <p><%= companyProfile.public_description %></p>
+    <% } else { %>
+      <p>
+        Esta página pode ser personalizada para contar sua história, experiência e diferenciais no mercado.
+        O objetivo é criar confiança antes do cliente fazer o agendamento.
+      </p>
+      <p>
+        Você pode incluir formação, certificações, depoimentos e fotos reais do seu espaço de atendimento.
+      </p>
+    <% } %>
+
+    <% if (companyProfile) { %>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-dark" href="/agenda/<%= companySlug %>/agendar">Agendar com esta empresa</a>
+        <a class="btn btn-outline-dark" href="/agenda/<%= companySlug %>/contato">Contato da empresa</a>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

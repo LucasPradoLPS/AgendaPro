@@ -1,0 +1,63 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <section class="card card-soft p-4">
+        <h1 class="h4 mb-3">Cadastro da Empresa</h1>
+        <p class="text-muted">Esta tela é exclusiva para criar conta administrativa da empresa.</p>
+        <%- include('partials/alerts', { flash }) %>
+
+        <form method="post" action="/cadastro" class="row g-3" data-loading>
+          <div class="col-12">
+            <label class="form-label">Nome da empresa</label>
+            <input class="form-control" type="text" name="company_name" required />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">E-mail corporativo</label>
+            <input class="form-control" type="email" name="email" required />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Telefone da empresa</label>
+            <input class="form-control" type="text" name="business_phone" placeholder="(00) 0000-0000" required />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">WhatsApp</label>
+            <input class="form-control" type="text" name="business_whatsapp" placeholder="(00) 00000-0000" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Endereço</label>
+            <input class="form-control" type="text" name="business_address" placeholder="Rua, número, bairro, cidade" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Chamada principal do perfil</label>
+            <input class="form-control" type="text" name="public_headline" placeholder="Ex: Atendimento humanizado e pontual" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Senha</label>
+            <input class="form-control" type="password" name="password" minlength="6" required />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Confirmar senha</label>
+            <input class="form-control" type="password" name="password_confirm" minlength="6" required />
+          </div>
+
+          <div class="col-12 d-grid d-md-flex gap-2">
+            <button class="btn btn-dark" type="submit" data-loading-text="Criando conta...">Criar conta da empresa</button>
+            <a class="btn btn-outline-dark" href="/login">Já tenho conta empresarial</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

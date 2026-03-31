@@ -1,0 +1,64 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <h1 class="h3 mb-3">Histórico de Atendimentos</h1>
+
+  <section class="card card-soft p-3 mb-4">
+    <form method="get" action="/admin/historico" class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">De</label>
+        <input class="form-control" type="date" name="from" value="<%= filters.from %>" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Até</label>
+        <input class="form-control" type="date" name="to" value="<%= filters.to %>" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" name="status">
+          <option value="">Todos</option>
+          <option value="pendente" <%= filters.status === 'pendente' ? 'selected' : '' %>>Pendente</option>
+          <option value="confirmado" <%= filters.status === 'confirmado' ? 'selected' : '' %>>Confirmado</option>
+          <option value="cancelado" <%= filters.status === 'cancelado' ? 'selected' : '' %>>Cancelado</option>
+          <option value="concluido" <%= filters.status === 'concluido' ? 'selected' : '' %>>Concluído</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-grid">
+        <button class="btn btn-dark">Aplicar filtros</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card card-soft p-3">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Data/Hora</th>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Status</th>
+            <th>Origem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!history.length) { %>
+            <tr><td colspan="5">Sem registros para os filtros selecionados.</td></tr>
+          <% } %>
+          <% history.forEach((item) => { %>
+            <tr>
+              <td><%= item.scheduled_at.replace('T', ' ').slice(0, 16) %></td>
+              <td><%= item.client_name %></td>
+              <td><%= item.service_name %></td>
+              <td><span class="status <%= item.status %>"><%= item.status %></span></td>
+              <td><%= item.origin %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

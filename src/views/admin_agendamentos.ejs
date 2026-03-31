@@ -1,0 +1,98 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <%- include('partials/alerts', { flash }) %>
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Agendamentos</h1>
+    <form method="get" action="/admin/agendamentos" class="d-flex gap-2">
+      <input type="date" name="date" class="form-control" value="<%= date %>" />
+      <button class="btn btn-outline-dark">Filtrar</button>
+    </form>
+  </div>
+
+  <section class="card card-soft p-3 mb-4">
+    <h2 class="h5"><%= editingAppointment ? 'Editar agendamento' : 'Novo agendamento (admin)' %></h2>
+    <form method="post" action="/admin/agendamentos" class="row g-2" data-loading>
+      <% if (editingAppointment) { %>
+        <input type="hidden" name="id" value="<%= editingAppointment.id %>" />
+      <% } %>
+      <div class="col-md-3">
+        <select class="form-select" name="client_id" required>
+          <option value="">Cliente...</option>
+          <% clients.forEach((client) => { %>
+            <option value="<%= client.id %>" <%= editingAppointment && Number(editingAppointment.client_id) === Number(client.id) ? 'selected' : '' %>><%= client.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="service_id" required>
+          <option value="">Serviço...</option>
+          <% services.forEach((service) => { %>
+            <option value="<%= service.id %>" <%= editingAppointment && Number(editingAppointment.service_id) === Number(service.id) ? 'selected' : '' %>><%= service.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-3"><input class="form-control" type="datetime-local" name="scheduled_at" value="<%= editingAppointment ? editingAppointment.scheduled_at : '' %>" required /></div>
+      <div class="col-md-2"><input class="form-control" name="notes" placeholder="Observação" value="<%= editingAppointment ? (editingAppointment.notes || '') : '' %>" /></div>
+      <div class="col-md-1 d-grid"><button class="btn btn-dark" data-loading-text="Salvando..."><%= editingAppointment ? 'Salvar' : 'Criar' %></button></div>
+      <% if (editingAppointment) { %>
+        <div class="col-12">
+          <a class="btn btn-sm btn-outline-dark" href="/admin/agendamentos">Cancelar edição</a>
+        </div>
+      <% } %>
+    </form>
+  </section>
+
+  <section class="card card-soft p-3">
+    <div class="table-responsive">
+      <table class="table align-middle table-mobile-cards">
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Contato</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!appointments.length) { %>
+            <tr class="table-empty-row"><td colspan="6">Sem agendamentos para esta data.</td></tr>
+          <% } %>
+          <% appointments.forEach((a) => { %>
+            <tr>
+              <td data-label="Horário"><%= a.scheduled_at.replace('T', ' ').slice(0, 16) %></td>
+              <td data-label="Cliente"><%= a.client_name %></td>
+              <td data-label="Serviço"><%= a.service_name %></td>
+              <td data-label="Contato"><%= a.client_phone || a.client_email || '-' %></td>
+              <td data-label="Status"><span class="status <%= a.status %>"><%= a.status %></span></td>
+              <td data-label="Ações" class="d-flex gap-1">
+                <form method="post" action="/admin/agendamentos/<%= a.id %>/status">
+                  <input type="hidden" name="status" value="confirmado" />
+                  <button class="btn btn-sm btn-outline-info">Confirmar</button>
+                </form>
+                <form method="post" action="/admin/agendamentos/<%= a.id %>/status">
+                  <input type="hidden" name="status" value="cancelado" />
+                  <button class="btn btn-sm btn-outline-warning">Cancelar</button>
+                </form>
+                <form method="post" action="/admin/agendamentos/<%= a.id %>/status">
+                  <input type="hidden" name="status" value="concluido" />
+                  <button class="btn btn-sm btn-outline-success">Concluir</button>
+                </form>
+                <a href="/admin/agendamentos?edit=<%= a.id %>" class="btn btn-sm btn-outline-dark">Editar</a>
+                <form method="post" action="/admin/agendamentos/<%= a.id %>/delete" onsubmit="return confirm('Excluir agendamento?');">
+                  <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

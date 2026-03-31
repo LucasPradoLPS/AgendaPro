@@ -1,0 +1,71 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <section class="hero mb-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-6 fw-bold mb-2"><%= profile.name %></h1>
+        <p class="lead mb-3"><%= profile.public_headline || 'Página pública profissional para apresentar serviços e facilitar agendamentos online.' %></p>
+        <% if (profile.public_description) { %>
+          <p class="mb-3"><%= profile.public_description %></p>
+        <% } %>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/agenda/<%= profile.name.toLowerCase().replace(/\s+/g, '-') %>/agendar" class="btn btn-light fw-semibold">Agendar agora</a>
+          <a href="/agenda/<%= profile.name.toLowerCase().replace(/\s+/g, '-') %>/contato" class="btn btn-outline-light">Contato da empresa</a>
+          <a href="/visitas" class="btn btn-outline-light">Consultar visitas</a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card card-soft p-3 text-dark">
+          <h2 class="h5 mb-2">Atendimento</h2>
+          <p class="mb-1"><strong>Contato:</strong> <%= profile.email %></p>
+          <% if (profile.business_phone) { %>
+            <p class="mb-1"><strong>Telefone:</strong> <%= profile.business_phone %></p>
+          <% } %>
+          <% if (profile.business_whatsapp) { %>
+            <p class="mb-1"><strong>WhatsApp:</strong> <%= profile.business_whatsapp %></p>
+          <% } %>
+          <p class="mb-0"><strong>Perfil:</strong> /agenda/<%= profile.name.toLowerCase().replace(/\s+/g, '-') %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card card-soft p-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="h4 mb-0">Agendamentos do dia</h2>
+      <form method="get" action="/agenda/<%= profile.name.toLowerCase().replace(/\s+/g, '-') %>" class="d-flex gap-2">
+        <input type="date" name="date" class="form-control" value="<%= date %>" />
+        <button class="btn btn-outline-dark btn-sm">Filtrar</button>
+      </form>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle table-mobile-cards">
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Serviço</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!agenda || !agenda.length) { %>
+            <tr class="table-empty-row"><td colspan="3">Sem agendamentos para esta data.</td></tr>
+          <% } %>
+          <% (agenda || []).forEach((item) => { %>
+            <tr>
+              <td data-label="Horário"><%= item.scheduled_at.replace('T', ' ').slice(11, 16) %></td>
+              <td data-label="Serviço"><%= item.service_name %></td>
+              <td data-label="Status"><span class="status <%= item.status %>"><%= item.status %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

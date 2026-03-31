@@ -1,0 +1,97 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <%- include('partials/alerts', { flash }) %>
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Painel Administrativo</h1>
+    <form class="d-flex gap-2" method="get" action="/admin">
+      <input type="date" name="date" class="form-control" value="<%= date %>" />
+      <button class="btn btn-outline-dark">Filtrar</button>
+    </form>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="stat-box">
+        <p class="text-muted mb-1">Clientes cadastrados</p>
+        <h2 class="h3 mb-0"><%= totalClients %></h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-box">
+        <p class="text-muted mb-1">Agendamentos do dia</p>
+        <h2 class="h3 mb-0"><%= appointmentsToday %></h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-box">
+        <p class="text-muted mb-1">Lembretes por e-mail</p>
+        <form method="post" action="/admin/lembretes">
+          <button class="btn btn-accent btn-sm">Enviar lembretes de amanhã</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <section class="card card-soft p-3">
+        <h3 class="h5">Serviços mais pedidos</h3>
+        <ul class="list-group list-group-flush">
+          <% if (!topServices.length) { %>
+            <li class="list-group-item bg-transparent">Sem dados ainda.</li>
+          <% } %>
+          <% topServices.forEach((item) => { %>
+            <li class="list-group-item bg-transparent d-flex justify-content-between">
+              <span><%= item.name %></span>
+              <strong><%= item.total %></strong>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col-lg-6">
+      <section class="card card-soft p-3">
+        <h3 class="h5">Agenda de <%= date.split('-').reverse().join('/') %></h3>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Horário</th>
+                <th>Cliente</th>
+                <th>Serviço</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!todayAgenda.length) { %>
+                <tr><td colspan="4">Sem agendamentos para esta data.</td></tr>
+              <% } %>
+              <% todayAgenda.forEach((item) => { %>
+                <tr>
+                  <td><%= item.scheduled_at.replace('T', ' ').slice(11, 16) %></td>
+                  <td><%= item.client_name %></td>
+                  <td><%= item.service_name %></td>
+                  <td><span class="status <%= item.status %>"><%= item.status %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a href="/admin/empresa" class="btn btn-outline-dark">Minha empresa</a>
+    <a href="/admin/clientes" class="btn btn-outline-dark">Gerenciar clientes</a>
+    <a href="/admin/servicos" class="btn btn-outline-dark">Gerenciar serviços</a>
+    <a href="/admin/agendamentos" class="btn btn-dark">Gerenciar agendamentos</a>
+    <a href="/admin/historico" class="btn btn-outline-dark">Histórico</a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

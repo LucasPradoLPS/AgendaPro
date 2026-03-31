@@ -1,0 +1,15 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-5">
+  <section class="card card-soft p-4 p-md-5 text-center">
+    <h1 class="display-6 mb-3">Página não encontrada</h1>
+    <p class="text-muted mb-4">A rota que você tentou acessar não existe ou foi movida.</p>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <a href="/" class="btn btn-dark">Voltar para início</a>
+      <a href="/agendamento" class="btn btn-outline-dark">Ir para agendamento</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

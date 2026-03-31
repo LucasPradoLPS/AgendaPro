@@ -1,0 +1,30 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <section class="card card-soft p-4">
+    <h1 class="h3">Contato da Empresa</h1>
+
+    <% if (companyProfile) { %>
+      <p class="mb-1"><strong>Empresa:</strong> <%= companyProfile.name %></p>
+      <p class="mb-1"><strong>E-mail:</strong> <%= companyProfile.email %></p>
+      <% if (companyProfile.business_phone) { %>
+        <p class="mb-1"><strong>Telefone:</strong> <%= companyProfile.business_phone %></p>
+      <% } %>
+      <% if (companyProfile.business_whatsapp) { %>
+        <p class="mb-1"><strong>WhatsApp:</strong> <%= companyProfile.business_whatsapp %></p>
+      <% } %>
+      <% if (companyProfile.business_address) { %>
+        <p class="mb-1"><strong>Endereço:</strong> <%= companyProfile.business_address %></p>
+      <% } %>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/agendamento" class="btn btn-dark">Agendar atendimento</a>
+      </div>
+    <% } else { %>
+      <p class="mb-0 text-muted">Nenhuma empresa cadastrada ainda.</p>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

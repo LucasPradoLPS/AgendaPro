@@ -1,0 +1,33 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <section class="card card-soft p-4">
+        <h1 class="h4 mb-3">Login do Administrador</h1>
+        <%- include('partials/alerts', { flash }) %>
+
+        <form method="post" action="/login" class="row g-3" data-loading>
+          <div class="col-12">
+            <label class="form-label">E-mail</label>
+            <input class="form-control" type="email" name="email" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Senha</label>
+            <input class="form-control" type="password" name="password" required />
+          </div>
+          <div class="col-12">
+            <button class="btn btn-dark w-100" data-loading-text="Entrando...">Entrar</button>
+          </div>
+        </form>
+
+        <p class="small mt-3 mb-2">Sua empresa ainda não tem conta? <a href="/cadastro">Crie a conta empresarial</a>.</p>
+
+        <p class="small text-muted mt-3 mb-0">Acesso inicial: admin@agenda.com / 123456</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

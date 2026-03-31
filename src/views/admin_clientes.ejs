@@ -1,0 +1,66 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <%- include('partials/alerts', { flash }) %>
+
+  <h1 class="h3 mb-3">Cadastro de Clientes</h1>
+
+  <section class="card card-soft p-3 mb-4">
+    <h2 class="h5"><%= editingClient ? 'Editar cliente' : 'Novo cliente' %></h2>
+    <form method="post" action="/admin/clientes" class="row g-2">
+      <% if (editingClient) { %>
+        <input type="hidden" name="id" value="<%= editingClient.id %>" />
+      <% } %>
+      <div class="col-md-3"><input class="form-control" name="name" placeholder="Nome" value="<%= editingClient ? editingClient.name : '' %>" required /></div>
+      <div class="col-md-3"><input class="form-control" name="email" placeholder="E-mail" type="email" value="<%= editingClient ? (editingClient.email || '') : '' %>" /></div>
+      <div class="col-md-2"><input class="form-control" name="phone" placeholder="Telefone" value="<%= editingClient ? (editingClient.phone || '') : '' %>" /></div>
+      <div class="col-md-3"><input class="form-control" name="notes" placeholder="Observações" value="<%= editingClient ? (editingClient.notes || '') : '' %>" /></div>
+      <div class="col-md-1 d-grid"><button class="btn btn-dark"><%= editingClient ? 'Atualizar' : 'Salvar' %></button></div>
+      <% if (editingClient) { %>
+        <div class="col-12">
+          <a class="btn btn-sm btn-outline-dark" href="/admin/clientes">Cancelar edição</a>
+        </div>
+      <% } %>
+    </form>
+  </section>
+
+  <section class="card card-soft p-3">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Observações</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!clients.length) { %>
+            <tr><td colspan="5">Nenhum cliente cadastrado.</td></tr>
+          <% } %>
+          <% clients.forEach((client) => { %>
+            <tr>
+              <td><%= client.name %></td>
+              <td><%= client.email || '-' %></td>
+              <td><%= client.phone || '-' %></td>
+              <td><%= client.notes || '-' %></td>
+              <td class="text-end">
+                <div class="d-flex justify-content-end gap-2">
+                  <a class="btn btn-sm btn-outline-dark" href="/admin/clientes?edit=<%= client.id %>">Editar</a>
+                  <form method="post" action="/admin/clientes/<%= client.id %>/delete" onsubmit="return confirm('Excluir cliente?');">
+                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

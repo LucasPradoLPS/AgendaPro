@@ -1,0 +1,67 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <section class="card card-soft p-4 mb-4">
+        <h1 class="h3 mb-2">Minhas visitas agendadas</h1>
+        <p class="text-muted mb-3">Informe seu e-mail ou telefone para consultar seus atendimentos.</p>
+
+        <%- include('partials/alerts', { flash }) %>
+
+        <form method="post" action="/visitas" class="row g-3" data-loading>
+          <div class="col-md-5">
+            <label class="form-label">E-mail</label>
+            <input class="form-control" type="email" name="email" value="<%= filters.email %>" />
+          </div>
+          <div class="col-md-5">
+            <label class="form-label">Telefone</label>
+            <input class="form-control" type="text" name="phone" value="<%= filters.phone %>" placeholder="(00) 00000-0000" />
+          </div>
+          <div class="col-md-2 d-grid align-items-end">
+            <button class="btn btn-dark" type="submit" data-loading-text="Buscando...">Buscar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card-soft p-3">
+        <h2 class="h5 mb-3">Resultados</h2>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Serviço</th>
+                <th>Status</th>
+                <th>Origem</th>
+                <th>Observações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if ((filters.email || filters.phone) && !visits.length) { %>
+                <tr><td colspan="5">Nenhuma visita encontrada para os dados informados.</td></tr>
+              <% } %>
+
+              <% if (!filters.email && !filters.phone) { %>
+                <tr><td colspan="5">Preencha o formulário acima para consultar suas visitas.</td></tr>
+              <% } %>
+
+              <% visits.forEach((item) => { %>
+                <tr>
+                  <td><%= item.scheduled_at.replace('T', ' ').slice(0, 16) %></td>
+                  <td><%= item.service_name %></td>
+                  <td><span class="status <%= item.status %>"><%= item.status %></span></td>
+                  <td><%= item.origin %></td>
+                  <td><%= item.notes || '-' %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

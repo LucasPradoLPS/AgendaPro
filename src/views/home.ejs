@@ -1,0 +1,32 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <%- include('partials/alerts', { flash }) %>
+
+  <section class="hero mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <h1 class="display-6 fw-bold">Organize seus atendimentos sem planilhas confusas</h1>
+        <p class="lead mb-4">AgendaPro ajuda barbeiros, manicures, psicólogos, personal trainers e pequenos negócios a gerenciar clientes, horários e histórico de atendimentos.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/agendamento" class="btn btn-light fw-semibold">Quero Agendar</a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card card-soft p-3 text-dark">
+          <h5 class="mb-3">Recursos principais</h5>
+          <ul class="mb-0">
+            <li>Cadastro de clientes e serviços</li>
+            <li>Agenda do dia no painel</li>
+            <li>Confirmação e cancelamento</li>
+            <li>Histórico completo</li>
+            <li>Lembretes por e-mail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

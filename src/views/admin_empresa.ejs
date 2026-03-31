@@ -1,0 +1,48 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-4">
+  <%- include('partials/alerts', { flash }) %>
+
+  <h1 class="h3 mb-3">Minha Empresa</h1>
+
+  <section class="card card-soft p-3">
+    <form method="post" action="/admin/empresa" class="row g-3" data-loading>
+      <div class="col-md-6">
+        <label class="form-label">Nome da empresa</label>
+        <input class="form-control" name="name" value="<%= company ? company.name : '' %>" required />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">E-mail de contato</label>
+        <input class="form-control" type="email" name="email" value="<%= company ? company.email : '' %>" required />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Telefone</label>
+        <input class="form-control" name="business_phone" value="<%= company ? (company.business_phone || '') : '' %>" />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">WhatsApp</label>
+        <input class="form-control" name="business_whatsapp" value="<%= company ? (company.business_whatsapp || '') : '' %>" />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Endereço</label>
+        <input class="form-control" name="business_address" value="<%= company ? (company.business_address || '') : '' %>" />
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Chamada principal da empresa</label>
+        <input class="form-control" name="public_headline" value="<%= company ? (company.public_headline || '') : '' %>" placeholder="Ex: Atendimento humanizado com horário flexível" />
+      </div>
+
+      <div class="col-12 d-flex flex-wrap gap-2">
+        <button class="btn btn-dark" data-loading-text="Salvando...">Salvar informações</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-lg sticky-top nav-glass">
+  <div class="container">
+    <a class="navbar-brand brand" href="/">AgendaPro</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/agendamento">Agendamento</a></li>
+        <li class="nav-item"><a class="nav-link" href="/visitas">Minhas Visitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contato">Contato</a></li>
+      </ul>
+
+      <% if (user) { %>
+        <div class="d-flex align-items-center gap-2">
+          <a href="/admin" class="btn btn-sm btn-dark">Painel Admin</a>
+          <a href="/logout" class="btn btn-sm btn-outline-dark">Sair</a>
+        </div>
+      <% } else { %>
+        <div class="d-flex align-items-center gap-2">
+          <a href="/cadastro" class="btn btn-sm btn-outline-dark">Cadastro Empresa</a>
+          <a href="/login" class="btn btn-sm btn-accent">Login</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</nav>

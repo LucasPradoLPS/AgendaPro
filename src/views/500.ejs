@@ -1,0 +1,12 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { user }) %>
+
+<main class="container py-5">
+  <section class="card card-soft p-4 p-md-5 text-center">
+    <h1 class="display-6 mb-3">Ops, algo deu errado</h1>
+    <p class="text-muted mb-4"><%= message || 'Ocorreu um erro inesperado. Tente novamente em instantes.' %></p>
+    <a href="/" class="btn btn-dark">Voltar para início</a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
